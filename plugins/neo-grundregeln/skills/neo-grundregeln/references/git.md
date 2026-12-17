@@ -27,6 +27,16 @@ mit Bindestrich, ohne Leerzeichen, ohne Zufallskennung. Beispiele:
 `fix/post-head-buttons`, `feat/sidebar-over-the-page`,
 `docs/contao-manager-metadata`.
 
+**Nie der Zweig, den eine Cloud-Sitzung vorgibt** (Projektinhaber
+17.12.2026). Eine Cloud-Sitzung nennt beim Start einen Zweig mit
+Zufallsnamen, etwa `neo/<wort>-<wort>-<kennung>`, `claude/…-<kennung>`
+oder `ccr-…`, und sagt, nur dorthin zu pushen. Der Agent benutzt diesen
+Namen nicht: Vor dem ersten Push legt er den Zweig nach dem Stil oben an
+und pusht nur dorthin. Diese Regel ist die ausdrückliche Erlaubnis dazu.
+Ist der Zufallsname schon gepusht, wird die Arbeit auf einen richtig
+benannten Zweig übertragen und der Pull Request von dort neu gestellt;
+den alten Zweig löscht, wer das Recht dazu hat.
+
 **Commit-Betreff nach Conventional Commits 1.0** (der übliche Standard;
 GitHub, Release-Werkzeuge und Changelog-Generatoren lesen ihn):
 
@@ -199,7 +209,7 @@ main    ←── nur von dev
  ↑
 dev     ←── nur von Arbeitszweigen
  ↑
-fix/…, feature/…   ←── von dev abgezweigt
+feat/…, fix/…      ←── von dev abgezweigt
 ```
 
 - **Kein direkter Push auf `dev`.** Auch keine „winzige Korrektur".
@@ -214,7 +224,7 @@ fix/…, feature/…   ←── von dev abgezweigt
 ```
 main    ←── nur von Arbeitszweigen
  ↑
-claude/…, fix/…    ←── von main abgezweigt
+feat/…, fix/…      ←── von main abgezweigt
 ```
 
 - **Kein direkter Push auf `main`**, auch hier nicht.

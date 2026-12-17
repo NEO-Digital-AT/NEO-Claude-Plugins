@@ -51,7 +51,8 @@ arbeitet, liest den betroffenen Skill trotzdem, bevor er dessen Regeln
   Ergebnis liefern. Behauptet, nicht gemessen, zählt nicht.
 - **Zweigmodell: `main` mit Arbeitszweig** (Kernregel 20). Kein `dev` —
   dieses Repository rollt nichts aus. Gearbeitet wird auf einem
-  Arbeitszweig `claude/<thema>`, von dort mit Fast-Forward nach `main`.
+  Arbeitszweig `<typ>/<kurzbeschreibung>` (Kernregel 20, z. B.
+  `fix/…`), von dort mit Fast-Forward nach `main`.
   Kein direkter Push auf `main`. Ein Arbeitszweig gehört zu einem Auftrag
   und wird nach dem Merge gelöscht; welche offen liegen, sagt
   `plugins/neo-grundregeln/scripts/branch-check.py`.

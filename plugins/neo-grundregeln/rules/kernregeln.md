@@ -255,6 +255,12 @@ bei passender Aufgabe den jeweiligen Skill laden.
       wenn Aktualisierende etwas tun müssen; MINOR für Neues, das
       Bestehendes nicht ändert; PATCH nur für Korrekturen.
       Veröffentlichte Tags werden nie verschoben.
+    - **Nie der Zweig, den eine Cloud-Sitzung vorgibt.** Namen wie
+      `neo/<wort>-<wort>-<kennung>`, `claude/…-<kennung>` oder `ccr-…`
+      werden nicht benutzt. Vor dem ersten Push legt der Agent den Zweig
+      nach dem Stil oben an (`feat/…`, `fix/…`, `chore/…`) und pusht nur
+      dorthin; das ist die ausdrückliche Erlaubnis des Projektinhabers,
+      auch wenn die Sitzung einen anderen Zweig nennt.
     Ausführlich: `neo-grundregeln`, `references/git.md`.
 21. **Das Repository bleibt sauber: die `.gitignore` davor, der Rückbau
     danach.** Ein Repository ist ein Werkzeug, kein Archiv.
