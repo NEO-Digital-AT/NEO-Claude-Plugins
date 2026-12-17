@@ -156,15 +156,21 @@ Spanisch (`en de fr nl it pl cs hu sl hr es`).
 Vollständigkeit belegt `bundle-check.py`; Regeln und Wortwahl:
 `references/sprachen.md`.
 
-## 5. Dokumentation im Paket: erst Englisch, dann Deutsch
+## 5. Dokumentation im öffentlichen Repository: erst Englisch, dann Deutsch
 
-Jede Erweiterung liefert ihre Dokumentation mit: Installation, Einrichtung,
-Rechte, Bedienungsanleitung, Fehlersuche (Vorgabe vom 11.11.2026).
+Jede Erweiterung hat eine Dokumentation: Installation, Einrichtung,
+Rechte, Bedienungsanleitung, Fehlersuche (Vorgabe vom 11.11.2026). Sie
+steht im öffentlichen Repository, **nicht im installierten Paket**
+(Projektinhaber 17.12.2026): `/docs export-ignore` im Paket,
+`support.docs` in `composer.json` zeigt auf sie
+(`references/veroeffentlichen.md`).
 
 - `README.md` ist **kurz**: Kurzbeschreibung, Funktionen, Voraussetzungen,
   **Installation** (Contao Manager und Composer) und der Link auf die
-  Dokumentation. Zuerst der englische Teil, dann der deutsche
+  Dokumentation im Repository. Zuerst der englische Teil, dann der deutsche
   (`# … (Deutsch)`).
+- Eine Hilfe in der Oberfläche verlinkt die Seite der Dokumentation zur
+  offenen Ansicht, Adresse aus `support.docs`.
 - Die Dokumentation liegt in `docs/en/` und `docs/de/`, mit denselben
   Dateinamen: `installation.md`, `setup.md`, `permissions.md`, `usage.md`
   (Bedienungsanleitung, darf ein Ordner `usage/` sein), `privacy.md`,

@@ -51,6 +51,9 @@ Nicht Geprüftes gilt als nicht erfüllt.
       Einrichtung, Rechte, Bedienung, Datenschutz, Fehlersuche), gleiche
       Dateinamen, Screenshots je Sprache; neue Funktionen, Rechte und
       bekannte Fehler eingetragen.
+- [ ] Doku im öffentlichen Repository, nicht im Paket: `support.docs` in
+      `composer.json`, im Entwicklungs-Repository kein `/docs
+      export-ignore` (das setzt `release-bundle.py`).
 - [ ] Durchgang nach der Doku: Gruppe nach `permissions.md` angelegt, jeder
       Ablauf aus der Bedienungsanleitung mit diesem Benutzer gelungen.
 - [ ] CHANGELOG-Eintrag für die Fassung.

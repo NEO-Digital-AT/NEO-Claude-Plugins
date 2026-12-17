@@ -35,8 +35,9 @@ install and use it. This script checks exactly that:
    so that the Contao Manager does not list the package.
 5. README: an English part first, then a German part; both describe the
    installation and link to the documentation (docs/en/, docs/de/).
-6. Documentation shipped with the bundle: docs/en/ and docs/de/ with the
-   required pages (installation, setup, permissions, usage, privacy,
+6. Documentation in the repository of the bundle (not in the installed
+   package: release-bundle.py export-ignores docs/): docs/en/ and docs/de/
+   with the required pages (installation, setup, permissions, usage, privacy,
    troubleshooting), the same file names in both languages, a README.md
    in every folder that links each page of the folder, and no local link
    or image that points to a missing file.

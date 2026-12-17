@@ -166,7 +166,7 @@ Standardwert ändert sich ohne Migration. Semantische Versionierung und
 ein Änderungsprotokoll je Fassung.
 
 Aufbau eines Bundles, `composer.json`, Registrierung über Dienste-Tags,
-Migrationen, Tests und die Doku im Paket: `references/erweiterungsbau.md`.
+Migrationen, Tests und die Doku im Repository: `references/erweiterungsbau.md`.
 
 Bestehende Erweiterungen, die vor jeder neuen geprüft werden:
 `NEO-Contao-SuperAgent` (KI-Chat), `NEO-Contao-Brevo` (Newsletter),
