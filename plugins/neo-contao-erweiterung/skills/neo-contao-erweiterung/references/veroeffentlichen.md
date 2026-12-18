@@ -6,7 +6,7 @@ Eine Erweiterung lebt in zwei Repositories (Vorgabe des Inhabers vom
 | Repository | Zweck | Inhalt |
 | --- | --- | --- |
 | `NEO-Contao-<Name>` (privat) | Entwicklung | alles, was beim Bauen gebraucht wird: `CLAUDE.md`, Entwürfe (`plan/`), Prüfstand (`dev/`), Werkzeuge (`tools/`) |
-| `contao-<name>-bundle` (öffentlich) | Auslieferung, Quelle für Packagist | nur das Paket, je Fassung ein Commit `Release <Fassung>` mit Tag `v<Fassung>` |
+| `contao-<name>-bundle` (öffentlich) | Auslieferung, Quelle für Packagist | das Paket, dazu Doku und Tests, die beim Kunden nicht ankommen; je Fassung ein Commit `Release <Fassung>` mit Tag `v<Fassung>` |
 
 Gearbeitet wird nur im Entwicklungs-Repository. Das öffentliche wird nie von
 Hand geändert, sondern nur mit `release-bundle.py` befüllt.
@@ -25,7 +25,10 @@ Entwicklungs-Repositorys mit `export-ignore`, zum Beispiel:
 /.gitattributes export-ignore
 ```
 
-`docs/` bleibt: Die Dokumentation gehört zum Paket.
+`docs/` und die Tests stehen dort **nicht**: Beide kommen ins öffentliche
+Repository und bleiben aus dem installierten Paket heraus (Abschnitte
+„Dokumentation im öffentlichen Repository“ und „Tests im öffentlichen
+Repository“).
 
 Im öffentlichen Repository steht nichts, das auf das Werkzeug zeigt, mit dem
 gebaut wurde: keine Notizen für Agenten, keine Sitzungslinks, keine
@@ -43,7 +46,9 @@ Personennamen und keinen Vermerk eines Werkzeugs.
 - `contao/manager-plugin` unter `require-dev` (`^2.0`), dazu `"conflict":
   {"contao/manager-plugin": "<2.0 || >=3.0"}` (Contao-Doku, Manager Plugin).
 - `homepage`, `support.source` und `support.issues` zeigen auf das
-  öffentliche Repository.
+  öffentliche Repository, `support.docs` auf dessen Dokumentation
+  (`<Repository>/tree/main/docs`). Packagist zeigt die Adresse als Link
+  „Documentation“; eine Hilfe in der Oberfläche liest sie von dort.
 - Zugesagt wird nur, was getestet ist: keine Contao-Hauptfassung im
   `require`, die es noch nicht gibt.
 
@@ -138,6 +143,29 @@ auf Packagist liegt. Dessen Prüfung liest die Texte mit `aspell`; Namen
 (NEO, Produktnamen) und richtige deutsche Zusammensetzungen, die das
 Wörterbuch nicht kennt, kommen im selben Pull Request in
 `linter/allowlists/default.txt` bzw. `linter/allowlists/de.txt`.
+
+## Dokumentation im öffentlichen Repository, nicht beim Kunden
+
+Die Dokumentation liegt im öffentlichen Repository, nicht im installierten
+Paket (Projektinhaber 17.12.2026: „bei Contao-Erweiterung docs nicht drin“).
+Ihre Bildschirmfotos machten das Paket groß (Frontend Editor: 23 MB statt
+2,5 MB), und auf der Website liest sie niemand im Ordner `vendor/`.
+
+- `release-bundle.py` trägt `/docs export-ignore` in die `.gitattributes`
+  des Pakets ein: Das Archiv, das Composer beim Kunden lädt, enthält `docs/`
+  nicht, die ZIP für den Contao Manager auch nicht. Im öffentlichen
+  Repository bleibt `docs/` stehen; GitHub zeigt sie dort an.
+- Im Entwicklungs-Repository steht `docs/` deshalb **nicht** auf
+  `export-ignore`, sonst fehlt sie im Export und `bundle-check.py` meldet
+  sie als fehlend. Wird eine Erweiterung direkt im öffentlichen Repository
+  entwickelt, steht die Zeile dort von Hand.
+- Das README sagt in beiden Teilen, dass die Dokumentation im Repository
+  steht und nicht im installierten Paket, und verlinkt sie (`doku.md`).
+- Hat die Erweiterung eine Hilfe in der Oberfläche (Hilfe-Symbol,
+  Kurzanleitung), verlinkt sie die Seite der Dokumentation zur gerade
+  offenen Ansicht, in der Sprache der Oberfläche (Deutsch, sonst
+  Englisch), in einem neuen Tab. Die Adresse kommt aus `support.docs` in
+  `composer.json`, nicht als zweite Angabe im Code.
 
 ## Tests im öffentlichen Repository, nicht beim Kunden
 

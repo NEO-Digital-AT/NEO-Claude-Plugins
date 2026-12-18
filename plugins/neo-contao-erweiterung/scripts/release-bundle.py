@@ -14,7 +14,8 @@ script makes that copy and refuses when it is not clean:
    Contao Manager plugin and no "version" (Packagist reads the git tag);
    contao/manager-plugin is a dev requirement with a conflict rule, as the
    Contao documentation asks; homepage and support point to the public
-   repository (--repo-url).
+   repository (--repo-url), support.docs to its docs/ folder (the
+   documentation is not in the package, see below).
 4. Changelog: CHANGELOG.md has a section for the version and no non-empty
    "Unreleased" section.
 5. bundle-check.py (next to this script) on the exported files, with the
@@ -29,12 +30,15 @@ script makes that copy and refuses when it is not clean:
    kurzfassung, zielgruppe: anwender | entwickler | betrieb, sprache, stand).
    GitHub shows the head as a table above the page.
 
-Tests are for development only. The public repository keeps them (CI runs
-there), but customers never get them: the export's .gitattributes gets
-`export-ignore` lines for tests/, phpunit.xml.dist and .github/, so the
-archive Composer downloads from the public repository leaves them out, and
-the ZIP below skips them as well. PHPUnit itself is a dev requirement and is
-never installed on a customer's website.
+Tests and documentation stay in the public repository but not in the
+package. CI runs the tests there, and GitHub shows the documentation there;
+customers never get either: the export's .gitattributes gets `export-ignore`
+lines for tests/, phpunit.xml.dist, .github/ and docs/, so the archive
+Composer downloads from the public repository leaves them out, and the ZIP
+below skips them as well. PHPUnit itself is a dev requirement and is never
+installed on a customer's website. In the developer repository docs/ must
+not be export-ignored: the export would lack it and bundle-check.py would
+report it missing.
 
 When everything passes, it writes the ZIP for the Contao Manager (files at
 the root, composer.json with the version added, which the Manager needs) to
@@ -202,6 +206,11 @@ def check_composer(data: dict, repo_url: str | None) -> list[str]:
             findings.append(f"composer.json: support.source is not the public repository ({support.get('source')})")
         if not same_url(support.get("issues"), repo_url.rstrip("/") + "/issues"):
             findings.append(f"composer.json: support.issues is not the issue list of the public repository ({support.get('issues')})")
+        docs = str(support.get("docs") or "")
+        if docs and not re.fullmatch(re.escape(repo_url.rstrip("/").removesuffix(".git")) + r"/tree/[^/]+/docs/?", docs, re.IGNORECASE):
+            findings.append(f"composer.json: support.docs is not the docs/ folder of the public repository, e.g. {repo_url.rstrip('/')}/tree/main/docs ({docs})")
+    if not (data.get("support") or {}).get("docs"):
+        findings.append("composer.json: support.docs missing (the documentation is not in the package; Packagist and help links in the extension need its address in the public repository)")
 
     return findings
 
@@ -250,23 +259,24 @@ def check_bundle(root: pathlib.Path, forbid: list[str], allow: list[str]) -> lis
     return [f"bundle-check {check}: {finding}" for check, found in items for finding in (found or [])]
 
 
-# Development files the public repository keeps but customers do not get.
-DEV_ONLY = ("tests/", "phpunit.xml.dist", "phpunit.xml", ".github/", ".phpunit.cache/")
+# Files the public repository keeps but customers do not get: tests and CI
+# (development only) and the documentation (read in the repository).
+REPOSITORY_ONLY = ("tests/", "phpunit.xml.dist", "phpunit.xml", ".github/", ".phpunit.cache/", "docs/")
 
 
-def is_dev_only(rel: str) -> bool:
-    return any(rel == entry.rstrip("/") or rel.startswith(entry) for entry in DEV_ONLY)
+def is_repository_only(rel: str) -> bool:
+    return any(rel == entry.rstrip("/") or rel.startswith(entry) for entry in REPOSITORY_ONLY)
 
 
-def mark_dev_only(root: pathlib.Path) -> None:
-    """Adds export-ignore lines for the development files to the package's .gitattributes."""
+def mark_repository_only(root: pathlib.Path) -> None:
+    """Adds export-ignore lines for the repository-only files to the package's .gitattributes."""
     path = root / ".gitattributes"
     lines = path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
     present = {line.split()[0] for line in lines if line.strip() and not line.startswith("#")}
-    wanted = ["/" + entry.rstrip("/") for entry in DEV_ONLY if (root / entry.rstrip("/")).exists()]
+    wanted = ["/" + entry.rstrip("/") for entry in REPOSITORY_ONLY if (root / entry.rstrip("/")).exists()]
     added = [f"{entry} export-ignore" for entry in wanted if entry not in present]
     if added:
-        path.write_text("\n".join(lines + ["# Development only: not in the archive customers download"] + added) + "\n", encoding="utf-8")
+        path.write_text("\n".join(lines + ["# In the public repository only: not in the archive customers download"] + added) + "\n", encoding="utf-8")
 
 
 def write_zip(root: pathlib.Path, data: dict, version: str, out: pathlib.Path) -> pathlib.Path:
@@ -283,7 +293,7 @@ def write_zip(root: pathlib.Path, data: dict, version: str, out: pathlib.Path) -
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in files_of(root):
             rel = path.relative_to(root).as_posix()
-            if is_dev_only(rel):
+            if is_repository_only(rel):
                 continue
             info = zipfile.ZipInfo(rel, date_time=(2020, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
@@ -294,6 +304,13 @@ def write_zip(root: pathlib.Path, data: dict, version: str, out: pathlib.Path) -
                 archive.writestr(info, path.read_bytes())
 
     return target
+
+
+def check_docs_exported(source: pathlib.Path, ref: str, root: pathlib.Path) -> list[str]:
+    """docs/ belongs into the public repository; only the package leaves it out."""
+    if (root / "docs").exists() or not run(["git", "ls-tree", "--name-only", ref, "docs"], source).strip():
+        return []
+    return ["docs/ is export-ignored in the developer repository: remove that line from .gitattributes; the public repository keeps docs/ and this script leaves it out of the package"]
 
 
 def check_workflows(root: pathlib.Path) -> list[str]:
@@ -421,6 +438,7 @@ def main() -> int:
         if data is not None:
             findings += check_composer(data, args.repo_url)
         findings += check_changelog(root, args.version)
+        findings += check_docs_exported(source, args.ref, root)
         findings += check_bundle(root, args.forbid, args.allow)
         findings += check_workflows(root)
         findings += check_doc_heads(root)
@@ -431,7 +449,7 @@ def main() -> int:
         result = {"source": str(source), "commit": commit, "version": args.version, "files": len(files_of(root)), "findings": findings}
 
         if not findings:
-            mark_dev_only(root)
+            mark_repository_only(root)
             result["zip"] = str(write_zip(root, data, args.version, pathlib.Path(args.out).resolve()))
             if target:
                 try:

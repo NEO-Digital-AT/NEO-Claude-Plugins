@@ -196,10 +196,14 @@ Eine Migration ist ein Dienst mit dem Tag `contao.migration`, der
   `references/tests.md`), einschließlich Oberflächendurchlauf für alles
   mit Backend-Maske (`references/durchlauf.md`).
 
-## Was im Paket mitgeliefert wird
+## Dokumentation
 
 **Eine Erweiterung ohne Dokumentation ist nicht fertig.** Sie liegt im
-Paket, nicht in einem Wiki, das der nächste nicht findet.
+öffentlichen Repository der Erweiterung unter `docs/`, nicht in einem Wiki,
+das der nächste nicht findet, und **nicht im installierten Paket**
+(Projektinhaber 17.12.2026; `/docs export-ignore`, `support.docs` in
+`composer.json`, Skill `neo-contao-erweiterung`,
+`references/veroeffentlichen.md`).
 
 ```
 docs/
@@ -217,7 +221,8 @@ docs/
 - **Screenshots der Backend-Maske** mit Markierungen, eingecheckt
   (`references/screenshots.md`).
 - `README.md` im Wurzelverzeichnis: was die Erweiterung tut, welche
-  Contao- und PHP-Fassungen, wie installiert, Verweis auf `docs/`.
+  Contao- und PHP-Fassungen, wie installiert, Verweis auf `docs/` im
+  Repository.
 - `CHANGELOG.md` je Fassung, aus Sicht dessen, der aktualisiert.
 
 ## Veröffentlichen

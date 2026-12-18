@@ -48,7 +48,7 @@ NEO-Contao-<Name>/
     Migration/           AbstractMigration, defensiv, wiederholbar
     Security/SecretCipher.php   Verschlüsselung der Schlüssel
     Settings.php         ein Objekt, das Backend vor Konfiguration liest
-  docs/                  en/ und de/ (doku.md)
+  docs/                  en/ und de/ (doku.md); im öffentlichen Repository, nicht im installierten Paket
   dev/                   lokaler Prüfstand (Docker), wird NICHT gespiegelt und nicht ausgeliefert
 ```
 

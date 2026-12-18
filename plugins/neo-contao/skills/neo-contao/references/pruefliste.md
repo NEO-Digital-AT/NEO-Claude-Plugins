@@ -166,8 +166,9 @@ Nur wenn Text, Titel, Meta-Angaben oder Einträge geändert wurden
 
 ## Dokumentation
 
-- [ ] Doku **im Paket**, nicht daneben: `docs/en/` Pflicht, `docs/de/`
-      optional.
+- [ ] Doku unter `docs/`, nicht daneben: `docs/en/` Pflicht, `docs/de/`
+      optional. Theme: im Paket. Erweiterung: im öffentlichen Repository,
+      nicht im installierten Paket (`/docs export-ignore`, `support.docs`).
 - [ ] Bedienungsanleitung für die Redaktion, mit Screenshots aus dem
       Backend und Markierungen (Skill `neo-doku`).
 - [ ] `README.md` und `CHANGELOG.md` im Wurzelverzeichnis.

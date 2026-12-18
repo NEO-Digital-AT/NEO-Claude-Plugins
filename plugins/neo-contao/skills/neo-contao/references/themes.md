@@ -138,7 +138,9 @@ Zusätzlich zu allem, was für jede Seite gilt:
 
 ## Dokumentation im Paket
 
-Wie bei einer Erweiterung: **im Paket, nicht daneben.**
+**Im Paket, nicht daneben.** (Anders bei einer Erweiterung: deren Doku
+steht im öffentlichen Repository, nicht im installierten Paket, Skill
+`neo-contao-erweiterung`.)
 
 ```
 docs/en/

@@ -1,13 +1,17 @@
 # Dokumentation einer Erweiterung
 
-Jede Erweiterung liefert ihre Dokumentation **im Paket** mit: wie man sie
-installiert, einrichtet und die Rechte setzt, wie man sie bedient und was
-man tut, wenn etwas nicht geht. Sie liegt unter `docs/` und geht mit jeder
-Fassung mit. Wer die Erweiterung kauft, braucht keine Rückfrage beim
+Jede Erweiterung hat eine Dokumentation: wie man sie installiert,
+einrichtet und die Rechte setzt, wie man sie bedient und was man tut, wenn
+etwas nicht geht. Wer die Erweiterung kauft, braucht keine Rückfrage beim
 Hersteller (Vorgabe des Inhabers vom 11.11.2026).
 
+Sie liegt unter `docs/` im **öffentlichen Repository** und wird mit jeder
+Fassung dort aktualisiert, ist aber **nicht im installierten Paket**
+(Projektinhaber 17.12.2026). Wie sie herausbleibt und wohin `support.docs`
+zeigt: `veroeffentlichen.md`, „Dokumentation im öffentlichen Repository“.
+
 Das README ist kurz: was die Erweiterung ist, wie man sie installiert, und
-der Verweis auf die Dokumentation.
+der Verweis auf die Dokumentation im Repository.
 
 ## Sprachen
 
@@ -28,7 +32,7 @@ ebenfalls Pflicht (Skill `neo-doku`, Abschnitt Sprachen).
 | Funktionen | Stichpunkte, höchstens acht; Stufen (kostenlos, mit Lizenz), falls es sie gibt |
 | Voraussetzungen | Contao-, PHP-Fassung, PHP-Erweiterungen, fremde Dienste und Schlüssel |
 | **Installation** | Contao Manager **und** Composer, Schritt für Schritt, danach Datenbank aktualisieren |
-| **Dokumentation** | Link auf `docs/en/README.md` bzw. `docs/de/README.md`, dazu die wichtigsten Seiten (Einrichtung, Rechte, Bedienung, Fehlersuche) |
+| **Dokumentation** | Ein Satz, dass sie im Repository steht und nicht im installierten Paket; Link auf `docs/en/README.md` bzw. `docs/de/README.md`, dazu die wichtigsten Seiten (Einrichtung, Rechte, Bedienung, Fehlersuche) |
 | Lizenz | eigene Lizenz (`LICENSE`) |
 
 Einrichtung im Detail, Rechte, Bedienung, Anpassen, Datenschutz und
